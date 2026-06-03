@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Exact Values & The Two Special Triangles · Guidestar Tutors</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Cstyle%3Epath%7Bfill:%231A1A1A%7D@media(prefers-color-scheme:dark)%7Bpath%7Bfill:%23F0EBE3%7D%7D%3C/style%3E%3Cpath d='M13 6 l1.7 5.3 5.3 1.7 -5.3 1.7 -1.7 5.3 -1.7 -5.3 -5.3 -1.7 5.3 -1.7z'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' fill='%23F4EFE6'/%3E%3Cpath fill='%231A1A1A' d='M13 6 l1.7 5.3 5.3 1.7 -5.3 1.7 -1.7 5.3 -1.7 -5.3 -5.3 -1.7 5.3 -1.7z'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Learn the two special triangles for GCSE exact values — the 45° square triangle and the 30/60° equilateral triangle. Draw them yourself, read off sin, cos and tan.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Montserrat:wght@400;500;600&family=Space+Mono:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4EFE6; --bg-2:#FAF6EF; --surface:#FCFAF5; --surface-2:#F6F0E6;
+  --text:#1A1A1A; --text-2:#6B6560; --line:#1A1A1A; --line-soft:#D8CFC0;
+  --accent:#8FB0D0; --accent-2:#B9A4D4; --sage:#A8C5A0;
+  --shadow:0 18px 40px -24px rgba(80,60,40,.45);
+  --shadow-soft:0 8px 24px -16px rgba(80,60,40,.4);
+  --grad:linear-gradient(120deg,#FFB4A2,#FFE8A3,#A8C5A0,#9DB8D6,#C3B0D8,#E8B4C8);
+  --tri:#3a6ea5; --tri-fill:rgba(143,176,208,.18);
+}
+[data-theme="dark"]{
+  --bg:#16151A; --bg-2:#1C1A20; --surface:#232128; --surface-2:#2A2730;
+  --text:#F0EBE3; --text-2:#A39C92; --line:#3A3640; --line-soft:#3A3640;
+  --accent:#9DB8D6; --accent-2:#C3B0D8; --sage:#A8C5A0;
+  --shadow:0 18px 44px -22px rgba(0,0,0,.7);
+  --shadow-soft:0 10px 26px -18px rgba(0,0,0,.6);
+  --grad:linear-gradient(120deg,#e09a8a,#e0cb8a,#90a988,#869cb6,#a795b8,#c69aac);
+  --tri:#9DB8D6; --tri-fill:rgba(157,184,214,.14);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:'Montserrat',sans-serif; color:var(--text);
+  background:var(--bg);
+  background-image:
+    radial-gradient(120% 80% at 50% -10%, rgba(157,184,214,.10), transparent 60%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='.035'/%3E%3C/svg%3E");
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+  transition:background-color .3s ease,color .3s ease;
+}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.mono{font-family:'Space Mono',monospace;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem;color:var(--text-2)}
+h1,h2,h3{font-family:'Fraunces',serif;font-weight:500;line-height:1.12;letter-spacing:-.01em}
+
+/* ---------- nav ---------- */
+header{position:sticky;top:0;z-index:50;transition:background-color .3s,box-shadow .3s,backdrop-filter .3s}
+header.scrolled{background:color-mix(in srgb,var(--bg) 72%,transparent);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line-soft)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1120px;margin:0 auto}
+.logo{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none}
+.logo svg{width:30px;height:30px;flex:none}
+.logo .wm{font-family:'Fraunces',serif;font-weight:500;font-size:1.18rem}
+.logo .wm i{font-weight:400;font-style:italic;font-size:.8em;opacity:.55;margin-left:.5px}
+.nav-right{display:flex;align-items:center;gap:18px}
+.back{font-family:'Space Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-2);text-decoration:none;border-bottom:1px solid transparent;transition:.25s}
+.back:hover{color:var(--text);border-color:var(--accent)}
+.toggle{width:42px;height:42px;border-radius:50%;border:1px solid var(--line-soft);background:var(--surface);color:var(--text);cursor:pointer;display:grid;place-items:center;transition:.3s}
+.toggle:hover{box-shadow:var(--shadow-soft);transform:translateY(-1px)}
+.toggle svg{width:20px;height:20px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;text-align:center;padding:84px 0 64px;overflow:hidden}
+.hero .eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:22px}
+.hero .eyebrow .br{font-family:'Space Mono',monospace;color:var(--accent)}
+.hero h1{font-size:clamp(2.4rem,6vw,4.1rem);margin:.1em 0 .35em;max-width:14ch;margin-inline:auto}
+.hero p.lead{max-width:54ch;margin:0 auto;color:var(--text-2);font-size:1.06rem}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.5;z-index:-1;pointer-events:none}
+.orb.a{width:340px;height:340px;background:var(--grad);top:-120px;left:-80px}
+.orb.b{width:300px;height:300px;background:radial-gradient(circle,#C3B0D8,transparent 70%);bottom:-120px;right:-60px;opacity:.45}
+.spark{position:absolute;fill:var(--accent);opacity:.6;animation:tw 4s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:.8;transform:scale(1.1)}}
+
+/* ---------- sections ---------- */
+section{padding:54px 0}
+.sec-head{margin-bottom:30px}
+.sec-head .mono{display:block;margin-bottom:10px;color:var(--accent)}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem);margin:0;max-width:24ch}
+.sec-head p{color:var(--text-2);max-width:62ch;margin:.7em 0 0}
+
+/* ---------- arch card ---------- */
+.card{background:var(--surface);border:1px solid var(--line-soft);border-radius:26px 26px 22px 22px;box-shadow:var(--shadow);padding:30px}
+.arch{border-top-left-radius:120px;border-top-right-radius:120px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+
+/* ---------- triangle figure ---------- */
+.fig{display:flex;flex-direction:column;align-items:center}
+.fig svg.tri{width:100%;max-width:380px;height:auto}
+.tri text{font-family:'Space Mono',monospace;fill:var(--text)}
+.tri .edge{stroke:var(--tri);stroke-width:2.4;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.tri .dash{stroke:var(--tri);stroke-width:1.8;stroke-dasharray:5 5;fill:none;opacity:.8}
+.tri .ang{stroke:var(--accent-2);stroke-width:1.8;fill:none}
+.tri .ra{stroke:var(--text-2);stroke-width:1.6;fill:none}
+.tri .shade{fill:var(--tri-fill);stroke:none}
+.tri .lbl{font-size:15px}
+.tri .albl{font-size:13px;fill:var(--text-2)}
+.sv{transition:opacity .45s ease}
+
+/* stepper controls */
+.stepper{margin-top:18px;width:100%;max-width:380px}
+.step-bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.step-btn{font-family:'Space Mono',monospace;font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;border:1px solid var(--line-soft);background:var(--surface);color:var(--text);border-radius:999px;padding:9px 16px;cursor:pointer;transition:.25s}
+.step-btn:hover:not(:disabled){border-color:var(--accent);transform:translateY(-1px)}
+.step-btn:disabled{opacity:.35;cursor:default}
+.step-num{font-family:'Space Mono',monospace;font-size:.78rem;color:var(--text-2)}
+.step-caption{margin-top:14px;min-height:3.2em;font-size:.95rem;color:var(--text);background:var(--surface-2);border:1px solid var(--line-soft);border-radius:14px;padding:12px 16px}
+.step-caption b{font-family:'Fraunces',serif;font-weight:600}
+
+/* draw-it list */
+.draw h3{font-size:1.15rem;margin:0 0 6px;display:flex;align-items:center;gap:8px}
+.draw ol{margin:0;padding-left:1.25em}
+.draw li{margin:.5em 0;color:var(--text-2)}
+.draw li b{color:var(--text);font-weight:600}
+.pill{display:inline-block;font-family:'Space Mono',monospace;font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;padding:3px 10px;border-radius:999px;border:1px solid var(--line-soft);color:var(--text-2);margin-bottom:12px}
+
+/* ---------- explorer ---------- */
+.explorer{background:var(--surface);border:1px solid var(--line-soft);border-radius:24px;box-shadow:var(--shadow);padding:30px;display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+@media(max-width:860px){.explorer{grid-template-columns:1fr}}
+.angbtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
+.angbtn{font-family:'Fraunces',serif;font-size:1.1rem;border:1px solid var(--line-soft);background:var(--surface-2);color:var(--text);border-radius:14px;padding:10px 0;flex:1;min-width:64px;cursor:pointer;transition:.25s}
+.angbtn:hover{border-color:var(--accent);transform:translateY(-2px)}
+.angbtn.active{background:var(--accent);color:#16151A;border-color:var(--accent);box-shadow:var(--shadow-soft)}
+[data-theme="dark"] .angbtn.active{color:#16151A}
+.result h3{font-size:2.2rem;margin:0 0 2px}
+.result .src{color:var(--text-2);font-size:.9rem;margin-bottom:18px}
+.ratio-row{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-top:1px dashed var(--line-soft)}
+.ratio-row:first-of-type{border-top:none}
+.ratio-row .fn{font-family:'Space Mono',monospace;text-transform:lowercase;letter-spacing:0;width:64px;color:var(--accent)}
+.ratio-row .val{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:500}
+.ratio-row .how{margin-left:auto;font-size:.78rem;color:var(--text-2);font-family:'Space Mono',monospace;text-transform:none;letter-spacing:0}
+.frac{display:inline-flex;flex-direction:column;text-align:center;vertical-align:middle;line-height:1.05}
+.frac .num{border-bottom:1.5px solid currentColor;padding:0 5px}
+.frac .den{padding:1px 5px 0}
+
+/* ---------- table ---------- */
+.tbl-scroll{overflow-x:auto;border-radius:20px;border:1px solid var(--line-soft);box-shadow:var(--shadow-soft)}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface)}
+th,td{padding:16px 14px;text-align:center}
+thead th{font-family:'Space Mono',monospace;font-size:.7rem;text-transform:uppercase;letter-spacing:.12em;color:var(--text-2);border-bottom:1px solid var(--line-soft);background:var(--surface-2)}
+tbody th{font-family:'Fraunces',serif;font-weight:600;font-size:1.15rem;color:var(--text)}
+tbody td{font-family:'Fraunces',serif;font-size:1.15rem;border-top:1px solid var(--line-soft)}
+tbody tr.hl{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+.undef{color:var(--text-2);font-style:italic;font-family:'Montserrat'}
+
+/* pattern card */
+.pattern{margin-top:26px;background:var(--surface-2);border:1px dashed var(--line-soft);border-radius:20px;padding:24px}
+.pattern h3{font-size:1.3rem;margin:0 0 4px}
+.pattern .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;justify-content:center}
+.pattern .cell{flex:1;min-width:78px;text-align:center;background:var(--surface);border:1px solid var(--line-soft);border-radius:14px;padding:12px 6px}
+.pattern .cell .deg{font-family:'Space Mono',monospace;font-size:.72rem;color:var(--text-2);display:block;margin-bottom:6px}
+.pattern .cell .sv{font-family:'Fraunces',serif;font-size:1.25rem}
+
+/* sohcahtoa */
+.soh{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:640px){.soh{grid-template-columns:1fr}}
+.soh .card{padding:24px;text-align:center}
+.soh .big{font-family:'Fraunces',serif;font-size:2rem;letter-spacing:.06em}
+.soh .big .h{color:var(--accent)}
+.soh .exp{color:var(--text-2);font-size:.9rem;margin-top:6px}
+
+/* ---------- footer ---------- */
+footer{position:relative;margin-top:40px;background:var(--surface);border-top:1px solid var(--line-soft);overflow:hidden}
+.arch-motif{display:flex;justify-content:center;gap:0;opacity:.5}
+.arch-motif span{width:60px;height:34px;border:1px solid var(--line-soft);border-bottom:none;border-radius:60px 60px 0 0;margin:0 -1px}
+.foot-in{text-align:center;padding:36px 24px 44px}
+.foot-in .logo{justify-content:center;margin-bottom:14px}
+.foot-in p{color:var(--text-2);font-size:.85rem;margin:.3em 0}
+.foot-in a{color:var(--accent);text-decoration:none}
+.foot-in a:hover{text-decoration:underline}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <nav class="nav">
+    <a class="logo" href="https://guidestartutors.github.io/Home/" aria-label="Guidestar Tutors home">
+      <svg viewBox="0 0 26 26" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none" aria-hidden="true">
+        <path d="M5 5 h4 M5 5 v4 M21 5 h-4 M21 5 v4 M5 21 h4 M5 21 v-4 M21 21 h-4 M21 21 v-4"/>
+        <path fill="currentColor" stroke="none" d="M13 6 l1.7 5.3 5.3 1.7 -5.3 1.7 -1.7 5.3 -1.7 -5.3 -5.3 -1.7 5.3 -1.7z"/>
+      </svg>
+      <span class="wm">Guidestar<i>tutors</i></span>
+    </a>
+    <div class="nav-right">
+      <a class="back" href="https://guidestartutors.github.io/Home/">&larr; Back to hub</a>
+      <button class="toggle" id="themeToggle" aria-label="Toggle dark mode" title="Toggle theme">
+        <svg id="tIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></svg>
+      </button>
+    </div>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="orb a"></div><div class="orb b"></div>
+  <svg class="spark" style="top:90px;left:14%;width:22px" viewBox="0 0 26 26"><path d="M13 1 l2 9 9 2 -9 2 -2 9 -2 -9 -9 -2 9 -2z"/></svg>
+  <svg class="spark" style="top:150px;right:18%;width:15px;animation-delay:1.2s" viewBox="0 0 26 26"><path d="M13 1 l2 9 9 2 -9 2 -2 9 -2 -9 -9 -2 9 -2z"/></svg>
+  <svg class="spark" style="bottom:60px;left:24%;width:12px;animation-delay:2.1s" viewBox="0 0 26 26"><path d="M13 1 l2 9 9 2 -9 2 -2 9 -2 -9 -9 -2 9 -2z"/></svg>
+  <div class="wrap">
+    <span class="eyebrow mono"><span class="br">[</span>&nbsp;Trigonometry · GCSE&nbsp;<span class="br">]</span></span>
+    <h1>The Two Special Triangles</h1>
+    <p class="lead">Find the <em>exact values</em> of sin, cos and tan — no calculator — by reconstructing two triangles you can draw from memory: a square cut in half, and an equilateral triangle cut in half.</p>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="wrap" id="why">
+  <div class="sec-head">
+    <span class="mono">// why bother</span>
+    <h2>Two triangles beat one big table</h2>
+    <p>Examiners expect you to know sin, cos and tan of 0°, 30°, 45°, 60° and 90° without a calculator. Memorising fifteen values is fragile. Instead, learn two tiny constructions — every value falls straight out of them with <b>SOH&nbsp;CAH&nbsp;TOA</b>. If you forget one, you redraw the triangle in ten seconds.</p>
+  </div>
+</section>
+
+<!-- TRIANGLE 1: 45 -->
+<section class="wrap" id="t45">
+  <div class="sec-head">
+    <span class="mono">[ Triangle 01 ]</span>
+    <h2>The 45° triangle — half a unit square</h2>
+    <p>Take a square with sides of length 1 and slice along a diagonal. You get two identical right-angled triangles, each with angles of 45°, 45° and 90°.</p>
+  </div>
+  <div class="grid2">
+    <!-- figure + stepper -->
+    <div class="card arch fig">
+      <svg class="tri" id="sqSvg" viewBox="0 0 300 290" role="img" aria-label="Construction of the 45-45-90 triangle from a unit square">
+        <!-- shade final triangle D-C-B -->
+        <polygon class="shade sv" data-step="4" points="70,230 250,230 250,50"/>
+        <!-- square edges (A=70,50  B=250,50  C=250,230  D=70,230) -->
+        <line class="edge sv" data-step="1" data-until="3" x1="70" y1="50" x2="250" y2="50"/>   <!-- top AB -->
+        <line class="edge sv" data-step="1" data-until="3" x1="70" y1="50" x2="70" y2="230"/>   <!-- left AD -->
+        <line class="edge sv" data-step="1" x1="250" y1="50" x2="250" y2="230"/>                <!-- right BC -->
+        <line class="edge sv" data-step="1" x1="70" y1="230" x2="250" y2="230"/>                <!-- bottom DC -->
+        <!-- diagonal D->B -->
+        <line class="edge sv" data-step="2" x1="70" y1="230" x2="250" y2="50"/>
+        <!-- right angle at C -->
+        <path class="ra sv" data-step="3" d="M232 230 v-18 h18"/>
+        <!-- 45 arcs: at D (between DC and DB) and at B (between BC and BD) -->
+        <path class="ang sv" data-step="3" d="M94 230 A24 24 0 0 0 86 213"/>
+        <path class="ang sv" data-step="3" d="M250 74 A24 24 0 0 0 232 66"/>
+        <!-- labels: sides -->
+        <text class="lbl sv" data-step="1" data-until="3" x="160" y="42" text-anchor="middle">1</text>
+        <text class="lbl sv" data-step="1" data-until="3" x="58"  y="145" text-anchor="end">1</text>
+        <text class="lbl sv" data-step="1" x="264" y="145" text-anchor="start">1</text>
+        <text class="lbl sv" data-step="1" x="160" y="252" text-anchor="middle">1</text>
+        <!-- angle labels -->
+        <text class="albl sv" data-step="3" x="104" y="222" text-anchor="middle">45°</text>
+        <text class="albl sv" data-step="3" x="232" y="92"  text-anchor="middle">45°</text>
+        <!-- hypotenuse label -->
+        <text class="lbl sv" data-step="5" x="150" y="132" text-anchor="middle" transform="rotate(-45 150 132)">&#8730;2</text>
+      </svg>
+      <div class="stepper" data-stepper="sq" data-steps="5">
+        <div class="step-bar">
+          <button class="step-btn" data-act="prev">&larr; Back</button>
+          <span class="step-num">1 / 5</span>
+          <button class="step-btn" data-act="next">Next &rarr;</button>
+        </div>
+        <div class="step-caption"></div>
+      </div>
+    </div>
+    <!-- draw it yourself -->
+    <div class="card arch draw">
+      <span class="pill">Draw it yourself</span>
+      <h3><svg width="16" height="16" viewBox="0 0 26 26" fill="var(--accent)"><path d="M13 2 l2 9 9 2 -9 2 -2 9 -2 -9 -9 -2 9 -2z"/></svg> The square method</h3>
+      <ol>
+        <li>Draw a <b>square with side 1</b>.</li>
+        <li>Draw <b>one diagonal</b>. It splits the square into two equal right-angled triangles.</li>
+        <li>The diagonal creates a right angle in the corner; the two remaining angles are equal, so each is <b>45°</b> (they share 90° between them).</li>
+        <li>Two sides are length <b>1</b>. By Pythagoras the diagonal is &#8730;(1²+1²) = <b>&#8730;2</b>.</li>
+        <li>Read the ratios: <b>sin45° = cos45° = 1/&#8730;2 = &#8730;2⁄2</b>, and <b>tan45° = 1</b>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- TRIANGLE 2: 30/60 -->
+<section class="wrap" id="t60">
+  <div class="sec-head">
+    <span class="mono">[ Triangle 02 ]</span>
+    <h2>The 30° &amp; 60° triangle — half an equilateral</h2>
+    <p>Start with an equilateral triangle of side 2 (all angles 60°). Drop a perpendicular from the top: it cuts the base in half and splits the top angle in half, giving a 30-60-90 triangle.</p>
+  </div>
+  <div class="grid2">
+    <div class="card arch fig">
+      <svg class="tri" id="eqSvg" viewBox="0 0 340 300" role="img" aria-label="Construction of the 30-60-90 triangle from an equilateral triangle">
+        <!-- vertices: L=70,250  R=270,250  T=170,77  M=170,250 -->
+        <!-- shade final right triangle T-M-R -->
+        <polygon class="shade sv" data-step="4" points="170,77 170,250 270,250"/>
+        <!-- edges (split so left half can fade) -->
+        <line class="edge sv" data-step="1" data-until="3" x1="70" y1="250" x2="170" y2="77"/>   <!-- LT -->
+        <line class="edge sv" data-step="1" x1="170" y1="77" x2="270" y2="250"/>                 <!-- TR -->
+        <line class="edge sv" data-step="1" data-until="3" x1="70" y1="250" x2="170" y2="250"/>  <!-- LM -->
+        <line class="edge sv" data-step="1" x1="170" y1="250" x2="270" y2="250"/>                <!-- MR -->
+        <!-- perpendicular TM -->
+        <line class="dash sv" data-step="3" x1="170" y1="77" x2="170" y2="250"/>
+        <!-- right angle at M -->
+        <path class="ra sv" data-step="3" d="M170 232 h18 v18"/>
+        <!-- angle arcs -->
+        <path class="ang sv" data-step="2" data-until="3" d="M88 250 A22 22 0 0 0 79 234"/>            <!-- 60 at L -->
+        <path class="ang sv" data-step="2" d="M252 250 A22 22 0 0 1 261 234"/>                          <!-- 60 at R -->
+        <path class="ang sv" data-step="2" data-until="2" d="M159 95 A22 22 0 0 0 181 95"/>             <!-- 60 at T whole -->
+        <path class="ang sv" data-step="3" d="M170 100 A24 24 0 0 1 182 110"/>                          <!-- 30 right at T -->
+        <path class="ang sv" data-step="3" data-until="3" d="M170 100 A24 24 0 0 0 158 110"/>           <!-- 30 left at T -->
+        <!-- side labels: equilateral "2" -->
+        <text class="lbl sv" data-step="1" data-until="3" x="108" y="158" text-anchor="end">2</text>     <!-- LT -->
+        <text class="lbl sv" data-step="1" data-until="4" x="232" y="158" text-anchor="start">2</text>    <!-- TR (becomes hyp) -->
+        <text class="lbl sv" data-step="1" data-until="2" x="170" y="272" text-anchor="middle">2</text>   <!-- base whole -->
+        <!-- base split labels -->
+        <text class="lbl sv" data-step="3" data-until="3" x="120" y="272" text-anchor="middle">1</text>   <!-- LM -->
+        <text class="lbl sv" data-step="3" x="220" y="272" text-anchor="middle">1</text>                  <!-- MR stays -->
+        <!-- height + hyp labels appear at Pythagoras -->
+        <text class="lbl sv" data-step="5" x="160" y="170" text-anchor="end">&#8730;3</text>              <!-- TM -->
+        <text class="lbl sv" data-step="5" x="230" y="158" text-anchor="start">2</text>                  <!-- TR hyp relabel -->
+        <!-- angle labels -->
+        <text class="albl sv" data-step="2" data-until="3" x="92"  y="244" text-anchor="middle">60°</text>
+        <text class="albl sv" data-step="2" x="248" y="244" text-anchor="middle">60°</text>
+        <text class="albl sv" data-step="2" data-until="2" x="170" y="112" text-anchor="middle">60°</text>
+        <text class="albl sv" data-step="3" x="186" y="118" text-anchor="middle">30°</text>
+        <text class="albl sv" data-step="3" data-until="3" x="154" y="118" text-anchor="middle">30°</text>
+      </svg>
+      <div class="stepper" data-stepper="eq" data-steps="5">
+        <div class="step-bar">
+          <button class="step-btn" data-act="prev">&larr; Back</button>
+          <span class="step-num">1 / 5</span>
+          <button class="step-btn" data-act="next">Next &rarr;</button>
+        </div>
+        <div class="step-caption"></div>
+      </div>
+    </div>
+    <div class="card arch draw">
+      <span class="pill">Draw it yourself</span>
+      <h3><svg width="16" height="16" viewBox="0 0 26 26" fill="var(--accent)"><path d="M13 2 l2 9 9 2 -9 2 -2 9 -2 -9 -9 -2 9 -2z"/></svg> The equilateral method</h3>
+      <ol>
+        <li>Draw an <b>equilateral triangle with side 2</b>. Every angle is <b>60°</b>.</li>
+        <li>Drop a <b>perpendicular from the apex</b> straight down to the base.</li>
+        <li>This line <b>halves the base</b> (so each half is <b>1</b>) and <b>halves the top angle</b> (into <b>30°</b> and 30°).</li>
+        <li>Look at one half: hypotenuse <b>2</b>, base <b>1</b>. By Pythagoras the height is &#8730;(2²−1²) = <b>&#8730;3</b>.</li>
+        <li>Now read off everything: e.g. <b>sin30° = 1⁄2</b>, <b>cos30° = &#8730;3⁄2</b>, <b>tan60° = &#8730;3</b>.</li>
+      </ol>
+      <p style="color:var(--text-2);font-size:.85rem;margin:14px 0 0">Tip: your sketch matches the diagram with a hypotenuse of 1 — just divide every side by 2, giving sides <b>1⁄2</b> and <b>&#8730;3⁄2</b>. Same triangle, same ratios.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORER -->
+<section class="wrap" id="explore">
+  <div class="sec-head">
+    <span class="mono">// interactive</span>
+    <h2>Read a value off the triangle</h2>
+    <p>Pick an angle. See which triangle it comes from and how each ratio is read straight off the sides using SOH&nbsp;CAH&nbsp;TOA.</p>
+  </div>
+  <div class="explorer">
+    <div>
+      <div class="angbtns" id="angBtns">
+        <button class="angbtn" data-a="0">0°</button>
+        <button class="angbtn" data-a="30">30°</button>
+        <button class="angbtn" data-a="45">45°</button>
+        <button class="angbtn" data-a="60">60°</button>
+        <button class="angbtn" data-a="90">90°</button>
+      </div>
+      <p class="mono" style="text-transform:none;letter-spacing:0;color:var(--text-2);font-size:.84rem">
+        SOH&nbsp;= sin&nbsp;=&nbsp;opp⁄hyp &nbsp;·&nbsp; CAH&nbsp;= cos&nbsp;=&nbsp;adj⁄hyp &nbsp;·&nbsp; TOA&nbsp;= tan&nbsp;=&nbsp;opp⁄adj
+      </p>
+    </div>
+    <div class="result" id="result" aria-live="polite"></div>
+  </div>
+
+  <!-- PATTERN MNEMONIC -->
+  <div class="pattern">
+    <h3>The &#8730;n&nbsp;⁄&nbsp;2 pattern for sine</h3>
+    <p style="color:var(--text-2);margin:0">Write 0, 1, 2, 3, 4 under the angles, square-root the top and divide by 2 — that's <b>sin</b>. Reverse the order for <b>cos</b>. (tan = sin ÷ cos.)</p>
+    <div class="row">
+      <div class="cell"><span class="deg">0°</span><span class="sv">&#8730;0⁄2 = 0</span></div>
+      <div class="cell"><span class="deg">30°</span><span class="sv">&#8730;1⁄2 = ½</span></div>
+      <div class="cell"><span class="deg">45°</span><span class="sv">&#8730;2⁄2</span></div>
+      <div class="cell"><span class="deg">60°</span><span class="sv">&#8730;3⁄2</span></div>
+      <div class="cell"><span class="deg">90°</span><span class="sv">&#8730;4⁄2 = 1</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- TABLE -->
+<section class="wrap" id="table">
+  <div class="sec-head">
+    <span class="mono">[ reference ]</span>
+    <h2>The exact values table</h2>
+    <p>Everything the two triangles give you, in one place. The highlighted row tracks the angle you select above.</p>
+  </div>
+  <div class="tbl-scroll">
+    <table>
+      <thead>
+        <tr><th>angle θ</th><th>sin θ</th><th>cos θ</th><th>tan θ</th></tr>
+      </thead>
+      <tbody id="tblBody"></tbody>
+    </table>
+  </div>
+</section>
+
+<!-- SOHCAHTOA -->
+<section class="wrap" id="soh">
+  <div class="sec-head">
+    <span class="mono">// the engine</span>
+    <h2>SOH · CAH · TOA</h2>
+    <p>These triangles only help if you can turn sides into ratios. Label every right triangle relative to the angle you care about: the side touching it (<b>adjacent</b>), the side facing it (<b>opposite</b>), and the longest side (<b>hypotenuse</b>).</p>
+  </div>
+  <div class="soh">
+    <div class="card"><div class="big"><span class="h">S</span>OH</div><div class="exp"><b>sin</b> = opposite ÷ hypotenuse</div></div>
+    <div class="card"><div class="big"><span class="h">C</span>AH</div><div class="exp"><b>cos</b> = adjacent ÷ hypotenuse</div></div>
+    <div class="card"><div class="big"><span class="h">T</span>OA</div><div class="exp"><b>tan</b> = opposite ÷ adjacent</div></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="arch-motif"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="foot-in">
+    <a class="logo" href="https://guidestartutors.github.io/Home/" aria-label="Guidestar Tutors home">
+      <svg viewBox="0 0 26 26" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" fill="none" aria-hidden="true">
+        <path d="M5 5 h4 M5 5 v4 M21 5 h-4 M21 5 v4 M5 21 h4 M5 21 v-4 M21 21 h-4 M21 21 v-4"/>
+        <path fill="currentColor" stroke="none" d="M13 6 l1.7 5.3 5.3 1.7 -5.3 1.7 -1.7 5.3 -1.7 -5.3 -5.3 -1.7 5.3 -1.7z"/>
+      </svg>
+      <span class="wm">Guidestar<i>tutors</i></span>
+    </a>
+    <p>Exact values &amp; the two special triangles · GCSE Trigonometry</p>
+    <p><a href="https://guidestartutors.github.io/Home/">guidestartutors.github.io/Home</a></p>
+  </div>
+</footer>
+
+<script>
+/* ---------- theme ---------- */
+(function(){
+  var KEY='guidestar-theme', OLD='gt-theme';
+  var saved=localStorage.getItem(KEY);
+  if(!saved){ var old=localStorage.getItem(OLD); if(old){saved=old; localStorage.setItem(KEY,old);} }
+  if(!saved){ saved = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light'; }
+  document.documentElement.setAttribute('data-theme',saved);
+
+  var sun='<circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19"/>';
+  var moon='<path d="M20 14.5A8 8 0 1 1 9.5 4 6.2 6.2 0 0 0 20 14.5z"/>';
+  var icon=document.getElementById('tIcon');
+  function paint(t){ icon.innerHTML = t==='dark'? moon : sun; }
+  paint(saved);
+  document.getElementById('themeToggle').addEventListener('click',function(){
+    var t=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
+    document.documentElement.setAttribute('data-theme',t);
+    localStorage.setItem(KEY,t); paint(t);
+  });
+})();
+
+/* ---------- sticky header shadow ---------- */
+var hdr=document.getElementById('hdr');
+addEventListener('scroll',function(){ hdr.classList.toggle('scrolled', scrollY>20); });
+
+/* ---------- steppers ---------- */
+var CAP={
+  sq:[
+    'Start with a <b>square</b> whose sides are all length 1.',
+    'Draw <b>one diagonal</b>, splitting it into two equal right-angled triangles.',
+    'The corner is a <b>right angle</b>; the other two angles are equal, so each is <b>45°</b>.',
+    'Focus on one triangle — two sides of length 1 with the 45° angles.',
+    'By Pythagoras the hypotenuse is <b>&#8730;2</b>. So sin45°=cos45°=&#8730;2⁄2 and tan45°=1.'
+  ],
+  eq:[
+    'Start with an <b>equilateral triangle</b> of side 2 — every angle is 60°.',
+    'All three angles are <b>60°</b>.',
+    'Drop a <b>perpendicular</b> from the apex: it halves the base (1 and 1) and the top angle (30° and 30°).',
+    'Keep the <b>right half</b>: a 30-60-90 triangle with hypotenuse 2 and base 1.',
+    'By Pythagoras the height is <b>&#8730;3</b>. Now every 30°/60° ratio reads straight off.'
+  ]
+};
+document.querySelectorAll('[data-stepper]').forEach(function(root){
+  var id=root.dataset.stepper, max=+root.dataset.steps, cur=1;
+  var svg=document.getElementById(id+'Svg');
+  var items=svg.querySelectorAll('.sv');
+  var numEl=root.querySelector('.step-num');
+  var capEl=root.querySelector('.step-caption');
+  var prev=root.querySelector('[data-act="prev"]'), next=root.querySelector('[data-act="next"]');
+  function render(){
+    items.forEach(function(el){
+      var from=+el.dataset.step, until=el.dataset.until?+el.dataset.until:999;
+      el.style.opacity=(cur>=from&&cur<=until)?'1':'0';
+    });
+    numEl.textContent=cur+' / '+max;
+    capEl.innerHTML=CAP[id][cur-1];
+    prev.disabled=cur===1; next.disabled=cur===max;
+  }
+  prev.addEventListener('click',function(){ if(cur>1){cur--;render();} });
+  next.addEventListener('click',function(){ if(cur<max){cur++;render();} });
+  render();
+});
+
+/* ---------- exact values data ---------- */
+var DATA={
+  0:{src:'Limiting case — the triangle flattens to a line.',
+     sin:'0', cos:'1', tan:'0',
+     hs:'opp 0 ÷ hyp', hc:'hyp ÷ hyp', ht:'opp 0 ÷ adj'},
+  30:{src:'From the equilateral half (30-60-90).',
+     sin:'<span class="frac"><span class="num">1</span><span class="den">2</span></span>',
+     cos:'<span class="frac"><span class="num">&#8730;3</span><span class="den">2</span></span>',
+     tan:'<span class="frac"><span class="num">1</span><span class="den">&#8730;3</span></span>',
+     hs:'opp 1 ÷ hyp 2', hc:'adj &#8730;3 ÷ hyp 2', ht:'opp 1 ÷ adj &#8730;3'},
+  45:{src:'From the unit-square half (45-45-90).',
+     sin:'<span class="frac"><span class="num">&#8730;2</span><span class="den">2</span></span>',
+     cos:'<span class="frac"><span class="num">&#8730;2</span><span class="den">2</span></span>',
+     tan:'1',
+     hs:'opp 1 ÷ hyp &#8730;2', hc:'adj 1 ÷ hyp &#8730;2', ht:'opp 1 ÷ adj 1'},
+  60:{src:'From the equilateral half (30-60-90).',
+     sin:'<span class="frac"><span class="num">&#8730;3</span><span class="den">2</span></span>',
+     cos:'<span class="frac"><span class="num">1</span><span class="den">2</span></span>',
+     tan:'&#8730;3',
+     hs:'opp &#8730;3 ÷ hyp 2', hc:'adj 1 ÷ hyp 2', ht:'opp &#8730;3 ÷ adj 1'},
+  90:{src:'Limiting case — the angle opens fully.',
+     sin:'1', cos:'0', tan:'<span class="undef">undefined</span>',
+     hs:'opp ÷ hyp', hc:'adj 0 ÷ hyp', ht:'÷ 0 → undefined'}
+};
+
+/* table */
+var tbody=document.getElementById('tblBody');
+[0,30,45,60,90].forEach(function(a){
+  var d=DATA[a];
+  var tr=document.createElement('tr'); tr.id='row-'+a;
+  tr.innerHTML='<th>'+a+'°</th><td>'+d.sin+'</td><td>'+d.cos+'</td><td>'+d.tan+'</td>';
+  tbody.appendChild(tr);
+});
+
+/* explorer */
+var resultEl=document.getElementById('result');
+function pick(a){
+  var d=DATA[a];
+  document.querySelectorAll('.angbtn').forEach(function(b){ b.classList.toggle('active', +b.dataset.a===a); });
+  document.querySelectorAll('#tblBody tr').forEach(function(r){ r.classList.remove('hl'); });
+  document.getElementById('row-'+a).classList.add('hl');
+  resultEl.innerHTML=
+    '<h3>'+a+'°</h3>'+
+    '<div class="src">'+d.src+'</div>'+
+    '<div class="ratio-row"><span class="fn">sin</span><span class="val">'+d.sin+'</span><span class="how">'+d.hs+'</span></div>'+
+    '<div class="ratio-row"><span class="fn">cos</span><span class="val">'+d.cos+'</span><span class="how">'+d.hc+'</span></div>'+
+    '<div class="ratio-row"><span class="fn">tan</span><span class="val">'+d.tan+'</span><span class="how">'+d.ht+'</span></div>';
+}
+document.getElementById('angBtns').addEventListener('click',function(e){
+  var b=e.target.closest('.angbtn'); if(b) pick(+b.dataset.a);
+});
+pick(30);
+</script>
+</body>
+</html>
